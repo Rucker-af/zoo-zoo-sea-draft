@@ -1,7 +1,8 @@
 // 開演の演出：レコードに針が落ちて、ラベルが大きな丸になりバンド名が出る。
 // 画面の絵はすべて「開始から t 秒」で決まる。色はページ（style.css）とそろえる。
 const T = { end: 8 };
-const INK = '#2b1d16', CREAM = '#f1e3c3', ORANGE = '#d9662c', MUSTARD = '#e0a92e', TEAL = '#2f6f6a';
+const BG = '#14100f', TEXT = '#eadbbd', DARK = '#080605', LINE = '#6d5a4a';
+const ORANGE = '#c9591f', TEAL = '#2a5e59';
 const FUTURA = '"Futura", "Avenir Next", "Arial Black", sans-serif';
 
 const overlay = document.getElementById('show');
@@ -43,15 +44,15 @@ function circle(x, y, r) {
   g.arc(x, y, r, 0, Math.PI * 2);
 }
 
-// オレンジから月のクリーム色へ
+// オレンジから、暗い月の色へ
 function labelColor(p) {
-  const a = [217, 102, 44], b = [246, 214, 140];
+  const a = [217, 102, 44], b = [62, 32, 21];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',')})`;
 }
 
 // 下の波の帯
 function drawWaves(t) {
-  [MUSTARD, ORANGE, TEAL, INK].forEach((color, i) => {
+  ['#8d6a22', '#8c3c1a', '#1d4441', DARK].forEach((color, i) => {
     const base = H * (.7 + i * .075) + (1 - ease((t - i * .1) / .9)) * H * .4;
     g.fillStyle = color;
     g.beginPath();
@@ -71,10 +72,12 @@ function drawRecord(t) {
 
   // 盤
   g.globalAlpha = 1 - grow;
-  g.fillStyle = '#17110f';
+  g.fillStyle = DARK;
   circle(cx, y, R);
   g.fill();
   g.lineWidth = 1;
+  g.strokeStyle = LINE;                               // 暗い背景でも盤の形が分かる縁
+  g.stroke();
   g.strokeStyle = 'rgba(255, 240, 215, .09)';
   for (let k = R * .45; k < R * .97; k += 4) {
     circle(cx, y, k);
@@ -97,11 +100,11 @@ function drawRecord(t) {
   g.fill();
   g.rotate(spin * (1 - grow));
   g.globalAlpha = 1 - grow;
-  g.fillStyle = CREAM;
+  g.fillStyle = TEXT;
   g.font = `700 ${R * .1}px ${FUTURA}`;
   g.fillText('zoo zoo sea', 0, -R * .18);
   g.fillText('SIDE A ・ 45 RPM', 0, R * .2);
-  g.fillStyle = INK;
+  g.fillStyle = DARK;
   circle(0, 0, R * .045);
   g.fill();
   g.restore();
@@ -121,7 +124,7 @@ function drawRecord(t) {
     g.lineTo(0, R * .95);
     g.lineTo(-R * .12, R * 1.2);
     g.stroke();
-    g.fillStyle = INK;
+    g.fillStyle = LINE;
     circle(0, 0, 11);
     g.fill();
     g.fillRect(-R * .17, R * 1.17, R * .1, R * .13);
@@ -137,11 +140,11 @@ function drawTitle(t) {
   g.font = `900 ${size}px ${FUTURA}`;
   const y = H * .44 - (1 - ease(s / .8)) * 30;
   g.globalAlpha = smooth(s / .5);
-  [[7, TEAL], [4, ORANGE], [0, INK]].forEach(([d, color]) => {   // 版ずれ風の重ね
+  [[7, TEAL], [4, ORANGE], [0, TEXT]].forEach(([d, color]) => {   // 版ずれ風の重ね
     g.fillStyle = color;
     g.fillText('zoo zoo sea', W / 2 + d * ease(s), y + d * ease(s));
   });
-  g.fillStyle = INK;
+  g.fillStyle = TEXT;
   g.font = `700 ${Math.max(14, size * .3)}px "Hiragino Mincho ProN", serif`;
   g.fillText('福岡・久留米', W / 2, y + size);
   g.globalAlpha = 1;
@@ -151,13 +154,13 @@ function render(t) {
   g.save();
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillStyle = CREAM;
+  g.fillStyle = BG;
   g.fillRect(0, 0, W, H);
   drawWaves(t);
   drawRecord(t);
   drawTitle(t);
-  g.globalCompositeOperation = 'multiply';
-  g.globalAlpha = .12;
+  g.globalCompositeOperation = 'screen';
+  g.globalAlpha = .05;
   g.fillStyle = g.createPattern(grain, 'repeat');
   g.fillRect(0, 0, W, H);
   g.restore();
