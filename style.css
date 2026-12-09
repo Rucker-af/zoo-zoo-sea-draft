@@ -192,26 +192,17 @@ h2::after {                /* 3色の線 */
 
 /* 動画は古いテレビの枠 */
 .video {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  max-width: 560px;
+  max-width: 640px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
   border: 16px solid var(--orange);
   border-radius: 34px;
   outline: 2px solid var(--line);
   box-shadow: 6px 8px 0 var(--dark);
-  background: radial-gradient(circle, #22383a, #07100f);
-  color: var(--light);
+  background: #07100f;
+  overflow: hidden;
 }
-.video small { color: var(--light); }
-.play { width: 64px; height: 64px; border-radius: 50%; background: var(--mustard); display: grid; place-items: center; transition: transform .3s; }
-.play::after { content: ""; margin-left: 5px; border-left: 17px solid var(--dark); border-block: 11px solid transparent; }
-.video:hover .play { transform: scale(1.12); }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.note a { text-decoration: underline; }
 
 .photo { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--muted); font-size: 12px; background: #1c1614; border: 12px solid var(--card); outline: 2px solid var(--line); box-shadow: 6px 8px 0 var(--dark); }
 .lead { max-width: 560px; margin: 36px auto; font-family: var(--mincho); font-size: 15px; }
