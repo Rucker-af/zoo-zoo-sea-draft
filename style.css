@@ -205,6 +205,8 @@ h2::after {                /* 3色の線 */
 .note a { text-decoration: underline; }
 
 .photo { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--muted); font-size: 12px; background: #1c1614; border: 12px solid var(--card); outline: 2px solid var(--line); box-shadow: 6px 8px 0 var(--dark); }
+.photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.photo { grid-template: 100% / 100%; place-items: center; }
 .lead { max-width: 560px; margin: 36px auto; font-family: var(--mincho); font-size: 15px; }
 .members { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: center; }
 .members li { padding: 16px 8px; background: var(--card); border: 2px solid var(--line); border-radius: 10px; }
