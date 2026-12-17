@@ -58,7 +58,7 @@ const member = await api('member?limit=20', true);
 
 const content = {
   lives: pick('ライブ', live.contents, ['date', 'title', 'venue', 'open', 'start', 'ticket'], ['date', 'title']),
-  news: pick('NEWS', news?.contents ?? [], ['date', 'category', 'text'], ['date', 'text']),
+  news: pick('NEWS', news?.contents ?? [], ['date', 'category', 'text', 'url'], ['date', 'text']),
   music: pick('曲', music?.contents ?? [], ['title', 'kind', 'date', 'url'], ['title']),
   members: pick('メンバー', member?.contents ?? [], ['name', 'part'], ['name']),
   photo: await copyImage(photo?.image, 'photo.jpg', '?w=1600&fm=jpg'),

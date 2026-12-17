@@ -204,6 +204,9 @@ h2::after {                /* 3色の線 */
 .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .note a { text-decoration: underline; }
 .news em:empty { visibility: hidden; }
+.news-link { text-decoration: underline; text-underline-offset: 4px; }
+.news-link::after { content: " \2197"; }
+.news-link:hover { color: var(--orange); }
 .jacket.has-image { padding: 0; }
 .jacket img { width: 100%; height: 100%; object-fit: cover; }
 .listen { margin-top: 8px; }

@@ -47,7 +47,12 @@
   if (news.length) {
     document.querySelector('.news').replaceChildren(...news.map(n => {
       const item = el('li');
-      item.append(el('time', dotted(n.date)), el('em', n.category), el('span', n.text));
+      let text = el('span', n.text);
+      if (link(n.url)) {            // URLが入っている行だけ、押すとそのサイトに飛ぶ
+        text = el('a', n.text, 'news-link');
+        Object.assign(text, { href: n.url, target: '_blank', rel: 'noopener' });
+      }
+      item.append(el('time', dotted(n.date)), el('em', n.category), text);
       return item;
     }));
   }
